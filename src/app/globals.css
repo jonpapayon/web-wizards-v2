@@ -1,115 +1,162 @@
 @import "tailwindcss";
 
-/* ---------- Tokens de diseño ---------- */
+/* =========================================================
+   Web Wizards · Signal Culture / Editorial Brutal
+   Tokens centralizados. Solo existen estas 5 tintas.
+   ========================================================= */
 @theme {
-  /* Color */
-  --color-ink: #0f0f0e;
-  --color-graphite: #1a1a18;
-  --color-line: #2e2e2a;
-  --color-smoke: #8a8a82;
-  --color-bone: #efebe2;
-  --color-signal: #2b4cff;
-  --color-signal-text: #7d90ff;
-  --color-seal: #e8391d;
+  /* Se quitan los colores por defecto de Tailwind: nada fuera de la paleta */
+  --color-*: initial;
+  --color-signal-yellow: #f5e900; /* protagonista */
+  --color-carbon-black: #191919; /* protagonista: texto y reglas */
+  --color-signal-orange: #ff593d; /* SOLO acento no textual: una barra, un punto */
+  --color-warm-paper: #f5f1e8; /* fondo principal */
+  --color-industrial-grey: #9c9c91; /* metadatos: solo sobre carbon-black (2.4:1 sobre papel, no pasa AA) */
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Escala tipográfica */
-  --text-display: clamp(4rem, 12vw, 14rem);
-  --text-display--line-height: 0.88;
+  /* Escala tipográfica: display / h1 / h2 / h3 / lead / body / label */
+  --text-display: clamp(3.5rem, 13vw, 14rem);
+  --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.035em;
 
-  --text-headline: clamp(2.5rem, 6vw, 6rem);
-  --text-headline--line-height: 0.95;
-  --text-headline--letter-spacing: -0.025em;
+  --text-h1: clamp(2.75rem, 6.6vw, 7rem);
+  --text-h1--line-height: 0.9;
+  --text-h1--letter-spacing: -0.03em;
 
-  --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
-  --text-lead--line-height: 1.4;
+  --text-h2: clamp(2.125rem, 4.8vw, 4.75rem);
+  --text-h2--line-height: 0.92;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h3: clamp(1.5rem, 2.3vw, 2.125rem);
+  --text-h3--line-height: 1;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-lead: clamp(1.125rem, 1.5vw, 1.4375rem);
+  --text-lead--line-height: 1.42;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
 
   --text-label: 0.75rem;
-  --text-label--line-height: 1;
-  --text-label--letter-spacing: 0.18em;
+  --text-label--line-height: 1.25;
+  --text-label--letter-spacing: 0.14em;
 
-  /* Radio 0 por defecto: sin bordes redondeados */
+  /* Reglas */
+  --border-width-hair: 1px;
+  --border-width-rule: 2px;
+  --border-width-heavy: 6px;
+
+  /* Sin esquinas redondeadas */
   --radius-*: initial;
   --radius-none: 0px;
 }
 
-/* Fuentes (las variables las inyecta next/font en layout.tsx) */
+/* Familias: las variables las inyecta next/font en layout.tsx */
 @theme inline {
-  --font-display: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* ---------- Estilos tipográficos (familia + tamaño + ritmo) ---------- */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: var(--text-display--letter-spacing);
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* ---------- Variables de contexto ---------- */
+:root {
+  --focus: var(--color-carbon-black);
+}
+/* Bloques oscuros: el foco pasa a amarillo */
+.on-dark {
+  --focus: var(--color-signal-yellow);
 }
 
 /* ---------- Base ---------- */
 html {
-  background: var(--color-ink);
-  color-scheme: dark;
-  scroll-behavior: smooth;
+  background: var(--color-warm-paper);
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-bone);
+  background: var(--color-warm-paper);
+  color: var(--color-carbon-black);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-signal);
-  color: var(--color-bone);
+  background: var(--color-signal-yellow);
+  color: var(--color-carbon-black);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
-/* ---------- Rejilla editorial ---------- */
+/* ---------- Retícula editorial ---------- */
 .shell {
   width: 100%;
-  max-width: 1680px;
+  max-width: 1440px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
 }
 
-.page-grid {
+.grid-editorial {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: 1rem;
 }
-
 @media (min-width: 768px) {
-  .page-grid {
+  .grid-editorial {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 1.5rem;
   }
-}
-
-/* ---------- Detalles de marca ---------- */
-/* Cruces de registro en dos esquinas opuestas */
-.reg {
-  position: relative;
-}
-.reg::before,
-.reg::after {
-  content: "+";
-  position: absolute;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1;
-  color: var(--color-smoke);
-  pointer-events: none;
-}
-.reg::before {
-  top: -0.5rem;
-  left: -0.4rem;
-}
-.reg::after {
-  bottom: -0.5rem;
-  right: -0.4rem;
 }
 
 /* ---------- Accesibilidad ---------- */
@@ -118,22 +165,19 @@ body {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--color-bone);
-  color: var(--color-ink);
-  padding: 0.75rem 1rem;
+  background: var(--color-carbon-black);
+  color: var(--color-signal-yellow);
+  padding: 0.875rem 1.125rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--text-label--letter-spacing);
 }
 .skip-link:focus {
   top: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -144,38 +188,37 @@ body {
 }
 
 /* ---------- Estado inicial de las animaciones ----------
-   El script del layout añade la clase "anim" a <html> antes de pintar,
-   salvo con movimiento reducido. Así no hay parpadeo en la primera carga. */
-.anim [data-strike] {
+   El script del layout añade "anim" a <html> antes de pintar (nunca con
+   movimiento reducido) y la quita a los 5 s pase lo que pase. */
+.anim [data-rule] {
   transform: scaleX(0);
+  transform-origin: left center;
 }
-.anim [data-dim] {
-  color: var(--color-bone);
-}
-.anim [data-grow] {
-  transform: scaleY(0);
-}
-.anim [data-fade] {
+.anim [data-enter] {
   opacity: 0;
+  transform: translateY(16px);
 }
-.anim [data-draw] {
-  stroke-dashoffset: 1;
+
+/* ---------- Enlace con subrayado que se dibuja ---------- */
+.link-draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-.anim [data-msg] {
-  opacity: 0;
-  transform: translateY(12px);
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.6rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms ease-out;
 }
-.anim [data-seal] {
-  opacity: 0;
-  transform: scale(1.8);
-}
-.anim [data-node] {
-  background-color: var(--color-graphite);
-  border-color: var(--color-line);
-}
-.anim [data-line] {
-  transform: scaleY(0);
-}
-.anim [data-label] {
-  opacity: 0.35;
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
 }

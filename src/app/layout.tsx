@@ -1,31 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Archivo_Black, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { meta } from "@/content/home";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const geist = Geist({
-  variable: "--font-geist",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
-const title = "Web Wizards: automatización para tu negocio";
-const description =
-  "Estudio de tecnología que ayuda a negocios a modernizar sus operaciones con desarrollo web, automatización, software e inteligencia artificial.";
+const { title, description } = meta;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.webwizards.click"),
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0f0e",
+  themeColor: "#f5f1e8",
 };
 
 // Se ejecuta antes de pintar: activa el estado inicial de las animaciones.
@@ -63,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${instrument.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

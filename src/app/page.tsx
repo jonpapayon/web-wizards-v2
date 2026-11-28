@@ -1,8 +1,10 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Problema } from "@/components/Problema";
-import { Sistema } from "@/components/Sistema";
-import { Metodo } from "@/components/Metodo";
+import { ComoFunciona } from "@/components/ComoFunciona";
+import { QueHace } from "@/components/QueHace";
+import { Demo } from "@/components/Demo";
+import { ParaQuien } from "@/components/ParaQuien";
 import { Cierre } from "@/components/Cierre";
 import { Footer } from "@/components/Footer";
 
@@ -13,8 +15,10 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <Problema />
-        <Sistema />
-        <Metodo />
+        <ComoFunciona />
+        <QueHace />
+        <Demo />
+        <ParaQuien />
         <Cierre />
       </main>
       <Footer />

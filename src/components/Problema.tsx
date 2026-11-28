@@ -1,54 +1,34 @@
-import { Section } from "./Section";
+import { problema } from "@/content/home";
+import { Rule } from "@/components/ui";
 import { Reveal } from "./Reveal";
-
-const tareas = [
-  "Contestar lo mismo.",
-  "Agendar por WhatsApp.",
-  "Mandar recordatorios.",
-  "Dar seguimiento.",
-  "Cobrar y confirmar.",
-];
+import { SectionHead } from "./SectionHead";
 
 export function Problema() {
   return (
-    <Section number="01" label="Problema">
-      <h2 className="font-display text-headline text-bone">
-        Lo que hoy haces <em className="text-smoke">a mano</em>
-      </h2>
+    <Reveal as="section" id="problema" aria-labelledby="problema-title" className="shell pt-20 md:pt-28">
+      <SectionHead n={2} label={problema.label} title={problema.title} titleId="problema-title" accent />
 
-      <Reveal className="mt-12 md:mt-20">
-        <ul
-          aria-label="Tareas manuales que se pueden automatizar"
-          className="space-y-3 md:space-y-4"
-        >
-          {tareas.map((t) => (
-            <li key={t}>
-              <span className="relative inline-block">
-                <span
-                  data-dim
-                  className="font-display text-[clamp(2rem,6vw,5.5rem)] leading-[1.05] text-smoke"
-                >
-                  {t}
-                </span>
-                <span
-                  data-strike
-                  aria-hidden="true"
-                  className="absolute left-0 top-[56%] h-[3px] w-full origin-left bg-seal"
-                />
+      <ol className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {problema.scenarios.map((s) => (
+          <li key={s.time}>
+            <Rule weight="rule" draw />
+            <p className="mt-5 type-h1 tabular-nums">
+              <span aria-hidden="true" data-count={s.time}>
+                {s.time}
               </span>
-            </li>
-          ))}
-        </ul>
+              <span className="sr-only">{s.time}</span>
+            </p>
+            <p className="mt-4 type-label">{s.tag}</p>
+            <p className="mt-3 type-body">{s.text}</p>
+          </li>
+        ))}
+      </ol>
 
-        <p
-          data-fade
-          data-delay="1900"
-          className="mt-12 max-w-xl text-lead text-bone md:mt-16"
-        >
-          Todo esto se puede resolver solo. Empezamos por lo que más tiempo te
-          quita.
-        </p>
-      </Reveal>
-    </Section>
+      <p
+        className="on-dark mt-16 bg-carbon-black px-6 py-8 type-h2 text-warm-paper md:mt-24 md:px-10 md:py-12"
+      >
+        {problema.closing}
+      </p>
+    </Reveal>
   );
 }

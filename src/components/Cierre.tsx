@@ -1,35 +1,43 @@
+import { cierre } from "@/content/home";
 import { WHATSAPP_URL } from "@/lib/contact";
+import { Button, LogoMark, SectionNumber } from "@/components/ui";
+import { Reveal } from "./Reveal";
 
 export function Cierre() {
   return (
-    <section id="contacto" className="bg-bone text-ink">
-      <div className="shell py-20 md:py-32">
-        <div className="page-grid gap-y-10">
-          <p className="col-span-4 font-mono text-label uppercase text-ink/60 md:col-span-1">
-            <span className="text-ink">§04</span>
-            <span className="ml-3 md:ml-0 md:mt-2 md:block">Contacto</span>
-          </p>
+    <section
+      id="contacto"
+      aria-labelledby="cierre-title"
+      className="on-dark relative overflow-hidden bg-carbon-black text-warm-paper"
+    >
+      {/* W gigante recortada */}
+      <LogoMark
+        color="yellow"
+        className="absolute -bottom-10 right-[min(5vw,4.5rem)] hidden w-[38%] md:block lg:w-[34%]"
+      />
 
-          <div className="col-span-4 md:col-span-11">
-            <h2 className="font-display text-display text-ink">
-              ¿Qué tarea quieres{" "}
-              <em className="text-seal">dejar de hacer?</em>
-            </h2>
+      <Reveal className="shell relative py-24 md:py-36">
+        <div data-rule className="h-[6px] w-full bg-warm-paper" aria-hidden="true" />
+        <SectionNumber n={7} label={cierre.label} className="mt-5" />
 
-            <p className="mt-10 max-w-xl text-lead text-ink">
-              Cuéntanos por WhatsApp cómo trabajas hoy. Te decimos qué se puede
-              automatizar y por dónde empezar.
-            </p>
+        <h2 id="cierre-title" className="mt-10 max-w-[13ch] type-h2 md:mt-14">
+          {cierre.title} <span className="text-signal-yellow">{cierre.highlight}</span>
+        </h2>
 
-            <a
-              href={WHATSAPP_URL}
-              className="mt-10 inline-flex items-center gap-4 bg-ink px-7 py-5 font-mono text-label uppercase text-bone transition-colors hover:bg-signal"
-            >
-              Escribir por WhatsApp
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
+        <p className="mt-8 max-w-xl type-lead">
+          {cierre.lead}
+        </p>
+
+        <div className="mt-10">
+          <Button href={WHATSAPP_URL} external variant="inverse" size="lg" arrow>
+            {cierre.cta}
+          </Button>
         </div>
+      </Reveal>
+
+      {/* W recortada en móvil y tableta */}
+      <div aria-hidden="true" className="relative h-44 overflow-hidden md:hidden">
+        <LogoMark color="yellow" className="absolute -bottom-[18%] right-5 w-[52%]" />
       </div>
     </section>
   );

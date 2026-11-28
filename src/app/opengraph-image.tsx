@@ -1,10 +1,36 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { hero } from "@/content/home";
 
-export const alt = "Web Wizards: automatización para tu negocio";
+export const alt =
+  "Web Wizards: secretaria virtual en WhatsApp para consultorios, spas y clínicas";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+const YELLOW = "#F5E900";
+const CARBON = "#191919";
+const ORANGE = "#FF593D";
+const PAPER = "#F5F1E8";
+
+// W modular 5×4
+const W_GRID = [
+  [1, 0, 0, 0, 1],
+  [1, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1],
+  [0, 1, 0, 1, 0],
+];
+
+export default async function Image() {
+  const [archivo, plex] = await Promise.all([
+    readFile(join(process.cwd(), "assets/fonts/ArchivoBlack-Regular.ttf")),
+    readFile(join(process.cwd(), "assets/fonts/IBMPlexMono-Medium.ttf")),
+  ]);
+
+  const cell = 58;
+  const gap = 14;
+  const step = cell + gap;
+
   return new ImageResponse(
     (
       <div
@@ -12,46 +38,114 @@ export default function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#0f0f0e",
-          color: "#efebe2",
-          padding: 72,
+          position: "relative",
+          background: PAPER,
+          color: CARBON,
+          fontFamily: "Archivo Black",
         }}
       >
+        {/* Bloque amarillo con la W recortada */}
         <div
           style={{
+            position: "absolute",
+            top: 0,
+            right: 0,
+            width: 360,
+            height: 630,
+            background: YELLOW,
             display: "flex",
-            alignItems: "center",
-            gap: 16,
-            fontSize: 28,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            color: "#8a8a82",
+            overflow: "hidden",
           }}
         >
-          <div style={{ width: 16, height: 16, background: "#e8391d" }} />
-          Web Wizards
+          <svg
+            width={5 * cell + 4 * gap}
+            height={4 * cell + 3 * gap}
+            style={{ position: "absolute", left: 26, bottom: 40 }}
+          >
+            {W_GRID.flatMap((row, r) =>
+              row.map((on, c) =>
+                on ? (
+                  <rect key={`${r}-${c}`} x={c * step} y={r * step} width={cell} height={cell} fill={CARBON} />
+                ) : null
+              )
+            )}
+          </svg>
         </div>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 124,
-            lineHeight: 0.95,
-            letterSpacing: -4,
+            justifyContent: "space-between",
+            width: "100%",
+            padding: "56px 64px",
+            position: "relative",
           }}
         >
-          <div>Tu negocio,</div>
-          <div style={{ color: "#8a8a82" }}>en piloto automático</div>
-        </div>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              fontFamily: "IBM Plex Mono",
+              fontSize: 22,
+              letterSpacing: 3,
+              textTransform: "uppercase",
+            }}
+          >
+            <div style={{ width: 14, height: 14, background: ORANGE }} />
+            Secretaria virtual en WhatsApp
+          </div>
 
-        <div style={{ display: "flex", fontSize: 28, color: "#8a8a82" }}>
-          Automatización, software e IA para negocios
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 76,
+              lineHeight: 0.92,
+              letterSpacing: -2,
+              maxWidth: 740,
+            }}
+          >
+            {hero.title.map((line) => (
+              <div key={line} style={{ display: "flex" }}>
+                {line}
+              </div>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              borderTop: `5px solid ${CARBON}`,
+              paddingTop: 18,
+              width: 700,
+            }}
+          >
+            <div style={{ display: "flex", fontSize: 30, letterSpacing: -0.5 }}>WEB WIZARDS</div>
+            <div
+              style={{
+                display: "flex",
+                fontFamily: "IBM Plex Mono",
+                fontSize: 20,
+                letterSpacing: 2,
+                textTransform: "uppercase",
+              }}
+            >
+              Consultorios · Spas · Clínicas
+            </div>
+          </div>
         </div>
       </div>
     ),
-    size
+    {
+      ...size,
+      fonts: [
+        { name: "Archivo Black", data: archivo, style: "normal", weight: 400 },
+        { name: "IBM Plex Mono", data: plex, style: "normal", weight: 500 },
+      ],
+    }
   );
 }
