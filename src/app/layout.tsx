@@ -3,6 +3,9 @@ import { Archivo, Archivo_Black, Space_Grotesk, IBM_Plex_Mono } from "next/font/
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { meta } from "@/content/home";
+// CSS de los momentos del kit antes que globals.css: así las reglas de marca de globals ganan
+import "../../public/assets/moments/pinned-chapters/moment.css";
+import "../../public/assets/moments/word-highlight/moment.css";
 import "./globals.css";
 
 const archivoBlack = Archivo_Black({
@@ -77,6 +80,12 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: animBootstrap }} />
+        {/* Momentos del kit: su CSS desde el primer pintado y sus módulos precargados,
+            para que la sección no se pinte sin estilo ni salte al montarse (el CSS va importado arriba) */}
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js" />
+        <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
       </head>
       <body suppressHydrationWarning>
         <a href="#contenido" className="skip-link">

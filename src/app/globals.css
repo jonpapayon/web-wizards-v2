@@ -313,3 +313,66 @@ main [data-moment="pinned-chapters"] .mo-pc__step p {
   font-size: var(--text-body);
   line-height: var(--text-body--line-height);
 }
+
+/* pinned-chapters antes de montarse (escritorio, con movimiento): el mismo esqueleto que la versión
+   fija (dos pantallas, escenario pegado, paso 1 abierto, cuadro con el fondo del paso 1), para que al
+   montarse solo aparezca la pantalla, sin saltos. Si el módulo no llega, .mo-safe (2.5 s) devuelve
+   la versión estática. Mismas condiciones que el módulo: ≥1024px de ancho y ≥640px de alto. */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) {
+    height: 200svh;
+    padding: 0;
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) > .mo-pc__grid {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    box-sizing: border-box;
+    padding-top: var(--nav);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    align-items: start;
+    align-content: center;
+    overflow: clip;
+  }
+  /* los pasos con la forma de la versión fija (no las filas estáticas de ≥640px) */
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__steps {
+    gap: var(--s-5);
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step {
+    grid-template-columns: none;
+    align-items: normal;
+    border-top: 0;
+    border-left: 6px solid var(--line);
+    padding: 0 0 0 var(--s-5);
+    row-gap: var(--s-2);
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step > * {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: auto;
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step .mo-pc__visual {
+    display: none;
+  }
+  /* cerrado como lo deja el módulo: el párrafo existe (conserva el hueco del grid) pero mide cero */
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step:not(:first-child) p {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step:not(:first-child) h3 {
+    color: var(--muted);
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__step:first-child {
+    border-left-color: var(--accent);
+  }
+  html.mo-js:not(.mo-safe) main [data-moment="pinned-chapters"]:not(.is-live):not(.is-static):not([data-moment-failed]) .mo-pc__visuals {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100svh - 128px);
+    background: var(--color-signal-yellow);
+    border: 2px solid var(--color-carbon-black);
+  }
+}
