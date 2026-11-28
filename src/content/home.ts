@@ -30,6 +30,15 @@ export const hero = {
   cta: "Escríbenos por WhatsApp",
   secondary: "Ver cómo funciona",
   facts: ["Contesta al momento", "Agenda en Google Calendar", "Te pasa con una persona en un paso"],
+  // Cabecera tipo periódico sobre el titular
+  masthead: ["Edición consultorios, spas y clínicas", "México"],
+  // Pila de notificaciones del hero: lo que pasa cuando nadie contesta
+  notifications: [
+    { time: "21:40", text: "Hola, ¿tienen lugar mañana?", unread: true },
+    { time: "21:52", text: "¿Siguen atendiendo?", unread: true },
+    { time: "09:03", text: "Ya agendé en otro lado, gracias.", unread: false },
+  ],
+  notificationsLabel: "Mensajes sin contestar de un cliente",
 };
 
 export const problema = {
@@ -127,6 +136,11 @@ export const demo = {
     { from: "cliente", text: "¿Aceptan tarjeta?" },
     { from: "negocio", text: "Sí, tarjeta y transferencia. ¡Te esperamos el viernes!" },
   ] as { from: "cliente" | "negocio"; text: string }[],
+  // Marcas dentro del chat: aviso antes de la primera respuesta y etiqueta tras la confirmación
+  offHours: "Fuera de horario",
+  offHoursBefore: 1,
+  confirmed: "Cita confirmada",
+  confirmedAfter: 3,
   // Lo que pasó detrás de la conversación
   notes: [
     { time: "22:14", text: "Mensaje fuera de horario, contestado" },

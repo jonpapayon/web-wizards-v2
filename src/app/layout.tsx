@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, Archivo_Black, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { meta } from "@/content/home";
 import "./globals.css";
@@ -8,6 +9,14 @@ const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
+});
+
+// Display editorial: Archivo variable con eje de ancho (62–125) para titulares condensados a caja
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -54,7 +63,8 @@ export const viewport: Viewport = {
 
 // Se ejecuta antes de pintar: activa el estado inicial de las animaciones.
 // Si algo falla, a los 5 s se quita la clase y el contenido siempre queda visible.
-const animBootstrap = `(function(){try{var d=document.documentElement;if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("anim");setTimeout(function(){d.classList.remove("anim")},5000)}}catch(e){}})();`;
+// También marca .mo-js para los momentos del kit (y .mo-safe a los 2.5 s como respaldo).
+const animBootstrap = `(function(){try{var d=document.documentElement;d.classList.add("mo-js");setTimeout(function(){d.classList.add("mo-safe")},2500);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("anim");setTimeout(function(){d.classList.remove("anim")},5000)}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -62,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
+      className={`${archivo.variable} ${archivoBlack.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -73,6 +83,8 @@ export default function RootLayout({
           Saltar al contenido
         </a>
         {children}
+        {/* Momentos del kit (word-highlight, pinned-chapters): se montan sobre [data-moment] */}
+        <Script type="module" src="/assets/moments/moments.js" strategy="afterInteractive" />
         <Analytics />
       </body>
     </html>

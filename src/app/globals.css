@@ -1,16 +1,21 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Web Wizards · Signal Culture / Editorial Brutal
-   Tokens centralizados. Solo existen estas 5 tintas.
+   Web Wizards · Editorial Brutal
+   Tokens centralizados. Colores de la marca (logo y wordmark): carbon,
+   papel y amarillo; naranja solo como punto de "sin leer".
+   Tipos: Archivo Black (marca y titulares), Archivo variable condensado
+   (titulares a caja y cifras), Space Grotesk (texto), IBM Plex Mono (etiquetas).
    ========================================================= */
 @theme {
   /* Se quitan los colores por defecto de Tailwind: nada fuera de la paleta */
   --color-*: initial;
-  --color-signal-yellow: #f5e900; /* protagonista */
+  --color-signal-yellow: #f5e900; /* acentos pequeños: botones, números, etiquetas */
+  --color-signal-yellow-web: #f2df1f; /* superficies amarillas grandes en pantalla (12.9:1 con carbon) */
   --color-carbon-black: #191919; /* protagonista: texto y reglas */
   --color-signal-orange: #ff593d; /* SOLO acento no textual: una barra, un punto */
   --color-warm-paper: #f5f1e8; /* fondo principal */
+  --color-graphite: #4a4a45; /* reglas y W tonal sobre carbon; decorativo, nunca texto (2:1) */
   --color-industrial-grey: #9c9c91; /* metadatos: solo sobre carbon-black (2.4:1 sobre papel, no pasa AA) */
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -20,7 +25,7 @@
   --text-display--line-height: 0.86;
   --text-display--letter-spacing: -0.035em;
 
-  --text-h1: clamp(2.75rem, 6.6vw, 7rem);
+  --text-h1: clamp(2.375rem, 6.6vw, 7rem);
   --text-h1--line-height: 0.9;
   --text-h1--letter-spacing: -0.03em;
 
@@ -55,6 +60,7 @@
 /* Familias: las variables las inyecta next/font en layout.tsx */
 @theme inline {
   --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-poster: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
@@ -107,10 +113,57 @@
 /* ---------- Variables de contexto ---------- */
 :root {
   --focus: var(--color-carbon-black);
+  /* Puente con los momentos del kit (assets/moments): sus CSS leen estas variables */
+  --bg: var(--color-warm-paper);
+  --ink: var(--color-carbon-black);
+  --accent: var(--color-carbon-black);
+  --muted: color-mix(in oklab, var(--color-carbon-black) 68%, var(--color-warm-paper));
+  --line: var(--color-carbon-black);
+  --ground-bg: var(--color-signal-yellow);
+  --font-text: var(--font-sans);
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --t-h2: var(--text-h2);
+  --t-lead: var(--text-lead);
+  --s-2: 0.5rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --gutter: 1.5rem;
+  --r-md: 0px;
+  --nav: 3rem;
+  --header-h: 94px; /* alto del header en tableta y escritorio (py-5 + botón 48 + regla 6) */
 }
-/* Bloques oscuros: el foco pasa a amarillo */
+/* Bloques oscuros: el foco pasa a amarillo y los momentos leen tinta clara */
 .on-dark {
   --focus: var(--color-signal-yellow);
+  --bg: var(--color-carbon-black);
+  --ink: var(--color-warm-paper);
+  --accent: var(--color-signal-yellow);
+  --muted: color-mix(in oklab, var(--color-warm-paper) 55%, var(--color-carbon-black));
+  --line: var(--color-graphite);
+}
+
+/* ---------- Titulares a caja ----------
+   .fit-box mide su ancho (container query) y cada .fit ocupa exactamente ese ancho:
+   --k es el ancho de la línea en em, medido una vez con la fuente cargada. */
+.fit-box {
+  container-type: inline-size;
+}
+.fit {
+  display: block;
+  white-space: nowrap;
+  font-size: calc(100cqi / var(--k));
+}
+
+/* Archivo condensado y pesado: carteles, cifras, titulares a caja */
+@utility type-poster {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-variation-settings: "wdth" 72;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
 }
 
 /* ---------- Base ---------- */
@@ -221,4 +274,42 @@ body {
 .link-draw:hover::after,
 .link-draw:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* Línea a caja solo desde tableta; en móvil el titular fluye y corta normal */
+@media (min-width: 768px) {
+  .fit-md {
+    display: block;
+    white-space: nowrap;
+    font-size: calc(100cqi / var(--k));
+  }
+}
+
+/* Sombra dura de imprenta: el único "relieve" permitido */
+.shadow-hard {
+  box-shadow: 6px 6px 0 0 var(--color-carbon-black);
+}
+
+/* ---------- Ajustes de marca sobre los momentos del kit ---------- */
+/* word-highlight: la frase en Archivo Black, un escalón bajo el h2 */
+main [data-moment="word-highlight"] .mo-wh__text {
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+/* pinned-chapters: títulos de paso en Archivo Black; la barra del paso activo en naranja */
+main [data-moment="pinned-chapters"] .mo-pc__step h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+main [data-moment="pinned-chapters"] .mo-pc__step {
+  border-left-width: 6px;
+}
+main [data-moment="pinned-chapters"] .mo-pc__step p {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
 }

@@ -4,8 +4,9 @@ import { Rule } from "@/components/ui";
 
 export function Footer() {
   return (
-    <footer className="shell pb-8 pt-16 md:pt-24">
-      <Rule weight="heavy" />
+    <footer className="on-dark bg-carbon-black text-warm-paper">
+      <div className="shell pb-8 pt-4 md:pt-8">
+      <Rule weight="heavy" tone="graphite" />
 
       <div className="grid-editorial gap-y-10 pt-8">
         <p className="col-span-4 max-w-sm type-lead md:col-span-5">{footer.tagline}</p>
@@ -36,17 +37,28 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Wordmark a todo lo ancho */}
-      <p
+      {/* Wordmark ajustado exacto al ancho del contenedor (textLength), sobre la retícula */}
+      <svg
         aria-hidden="true"
-        className="mt-16 whitespace-nowrap font-display text-[11.2vw] uppercase leading-[0.8] tracking-[-0.03em] min-[1440px]:text-[10.1rem] md:mt-24"
+        viewBox="0 0 1000 96"
+        className="mt-16 block h-auto w-full fill-current md:mt-24"
       >
-        Web Wizards
-      </p>
+        <text
+          x="0"
+          y="95"
+          textLength="1000"
+          lengthAdjust="spacing"
+          fontSize="129"
+          style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.03em" }}
+        >
+          WEB WIZARDS
+        </text>
+      </svg>
 
-      <div className="mt-6 flex flex-col justify-between gap-2 border-t border-carbon-black pt-4 type-label sm:flex-row">
+      <div className="mt-6 flex flex-col justify-between gap-2 border-t border-graphite pt-4 type-label text-industrial-grey sm:flex-row">
         <span>© {new Date().getFullYear()} Web Wizards</span>
         <span>webwizards.click</span>
+      </div>
       </div>
     </footer>
   );

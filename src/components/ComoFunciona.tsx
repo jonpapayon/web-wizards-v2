@@ -1,77 +1,118 @@
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { comoFunciona } from "@/content/home";
 import { LogoMark } from "@/components/ui";
 import { Reveal } from "./Reveal";
 import { SectionHead } from "./SectionHead";
 
-/** Flecha del diagrama: horizontal en escritorio, vertical en móvil. */
-function Connector() {
+/*
+  Momento "pinned-chapters" (assets/moments): la sección se queda en pantalla mientras sus tres pasos
+  se abren uno a uno y el cuadro de la derecha cambia a la pantalla de cada paso. En móvil, con
+  movimiento reducido o sin script, cada paso queda quieto con su pantalla debajo o al lado.
+  Cada pantalla es interfaz dibujada con los íconos reales de WhatsApp y Google Calendar.
+*/
+
+function Ground({ bg, children }: { bg: string; children: ReactNode }) {
   return (
-    <div aria-hidden="true">
-      {/* Móvil */}
-      <div className="absolute -bottom-12 left-8 flex h-12 w-4 flex-col items-center md:hidden">
-        <div data-rule-y className="w-[3px] flex-1 bg-carbon-black" />
-        <div className="size-0 border-x-[7px] border-t-[9px] border-x-transparent border-t-carbon-black" />
+    <figure
+      className="mo-pc__visual mo-pc__visual--lit border-2 border-carbon-black"
+      style={{ "--ground-bg": bg } as CSSProperties}
+    >
+      {children}
+    </figure>
+  );
+}
+
+function StepVisual({ i }: { i: number }) {
+  const step = comoFunciona.steps[i];
+  if (i === 0)
+    return (
+      <Ground bg="var(--color-signal-yellow)">
+        <div className="shadow-hard w-full max-w-md border-2 border-carbon-black bg-warm-paper p-5 text-carbon-black">
+          <div className="flex items-center gap-3">
+            <Image src="/icons/whatsapp.svg" alt="" width={28} height={28} className="size-7" />
+            <span className="type-label">{step.chip.meta}</span>
+            <span className="ml-auto size-3 bg-signal-orange" aria-hidden="true" />
+          </div>
+          <div className="mt-4 type-h3 md:type-h2">{step.chip.text}</div>
+        </div>
+      </Ground>
+    );
+  if (i === 1)
+    return (
+      <Ground bg="var(--color-carbon-black)">
+        <div className="flex w-full max-w-md flex-col gap-3">
+          <div className="self-start border-2 border-warm-paper px-4 py-3 text-[1.25rem] text-warm-paper">
+            {comoFunciona.steps[0].chip.text}
+          </div>
+          <div className="flex items-center gap-2 self-end type-label text-industrial-grey">
+            <LogoMark color="yellow" className="h-3.5 w-auto" />
+            {step.chip.meta}
+          </div>
+          <div className="self-end bg-signal-yellow px-4 py-3 text-[1.25rem] font-medium text-carbon-black">
+            {step.chip.text}
+          </div>
+        </div>
+      </Ground>
+    );
+  const [day, rest] = step.chip.text.split(" · ");
+  return (
+    <Ground bg="var(--color-warm-paper)">
+      <div className="w-full max-w-md border-2 border-carbon-black bg-warm-paper text-carbon-black">
+        <div className="flex items-center gap-3 border-b-2 border-carbon-black px-4 py-3">
+          <Image src="/icons/google-calendar.svg" alt="" width={24} height={26} className="h-6 w-auto" />
+          <span className="type-label">{step.chip.meta}</span>
+        </div>
+        <div className="grid grid-cols-[3.5rem_1fr]">
+          {["09:00", "10:00", "11:00"].map((h) => (
+            <div key={h} className="contents">
+              <span className="border-b border-carbon-black/20 px-3 py-4 type-label">{h}</span>
+              <span className="relative border-b border-l border-carbon-black/20">
+                {h === "10:00" && (
+                  <span className="absolute inset-x-2 inset-y-1.5 flex flex-col justify-center bg-signal-yellow px-3">
+                    <span className="type-label">{day}</span>
+                    <span className="text-[0.95rem] font-semibold">{rest}</span>
+                  </span>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-      {/* Escritorio */}
-      <div className="absolute -right-12 top-1/2 hidden h-4 w-12 -translate-y-1/2 items-center md:flex">
-        <div data-rule className="h-[3px] flex-1 bg-carbon-black" />
-        <div className="size-0 border-y-[7px] border-l-[9px] border-y-transparent border-l-carbon-black" />
-      </div>
-    </div>
+    </Ground>
   );
 }
 
 export function ComoFunciona() {
-  const last = comoFunciona.steps.length - 1;
-
   return (
     <Reveal
       as="section"
       id="como-funciona"
       aria-labelledby="como-title"
-      className="shell scroll-mt-4 py-20 md:py-28"
+      data-moment="pinned-chapters"
+      className="scroll-mt-4 py-20 md:py-28"
+      style={{ "--accent": "var(--color-signal-orange)" } as CSSProperties}
     >
-      <SectionHead n={3} label={comoFunciona.label} title={comoFunciona.title} titleId="como-title" accent />
-
-      <ol className="mt-14 grid gap-12 md:mt-20 md:grid-cols-3">
-        {comoFunciona.steps.map((step, i) => {
-          const isProcess = i === 1;
-          return (
-            <li
-              key={step.title}
-              data-enter
-              data-delay={200 + i * 260}
-              className={`relative flex flex-col border-2 border-carbon-black p-6 md:p-7 ${
-                isProcess ? "bg-signal-yellow" : "bg-warm-paper"
-              }`}
-            >
-              <p className="type-label">
-                {String(i + 1).padStart(2, "0")} · {step.tag}
-              </p>
-
-              {/* Lo que pasa en este paso, con datos reales */}
-              <div
-                className={`mt-6 flex min-h-24 flex-col items-start justify-center gap-3 border-2 lg:flex-row lg:items-center lg:justify-start lg:gap-4 border-carbon-black p-4 ${
-                  isProcess ? "bg-carbon-black text-warm-paper" : "bg-warm-paper"
-                }`}
-              >
-                {isProcess && <LogoMark color="yellow" className="h-9 w-auto shrink-0" />}
-                <div className="min-w-0">
-                  <p className={`type-label ${isProcess ? "text-industrial-grey" : ""}`}>
-                    {step.chip.meta}
-                  </p>
-                  <p className="mt-1.5 text-[1.0625rem] font-medium leading-snug">{step.chip.text}</p>
-                </div>
-              </div>
-
-              <h3 className="mt-8 type-h3">{step.title}</h3>
-              <p className="mt-3 type-body">{step.text}</p>
-
-              {i < last && <Connector />}
-            </li>
-          );
-        })}
-      </ol>
+      <div className="shell mo-pc__grid">
+        <div className="mo-pc__text">
+          <SectionHead n={3} label={comoFunciona.label} title={comoFunciona.title} titleId="como-title" stacked accent />
+          <ol className="mo-pc__steps">
+            {comoFunciona.steps.map((step, i) => (
+              <li key={step.title} className="mo-pc__step">
+                <h3>
+                  <span className="mb-2 block type-label">
+                    {String(i + 1).padStart(2, "0")} · {step.tag}
+                  </span>
+                  {step.title}
+                </h3>
+                <p>{step.text}</p>
+                <StepVisual i={i} />
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mo-pc__visuals" aria-hidden="true" />
+      </div>
     </Reveal>
   );
 }

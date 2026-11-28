@@ -1,44 +1,38 @@
+import type { CSSProperties } from "react";
 import { cierre } from "@/content/home";
 import { WHATSAPP_URL } from "@/lib/contact";
-import { Button, LogoMark, SectionNumber } from "@/components/ui";
+import { Button, SectionNumber } from "@/components/ui";
 import { Reveal } from "./Reveal";
+
+/* Cierre tipográfico: la palabra final a caja en amarillo, a todo el ancho de la retícula */
+const HIGHLIGHT_K = 4.369;
 
 export function Cierre() {
   return (
-    <section
-      id="contacto"
-      aria-labelledby="cierre-title"
-      className="on-dark relative overflow-hidden bg-carbon-black text-warm-paper"
-    >
-      {/* W gigante recortada */}
-      <LogoMark
-        color="yellow"
-        className="absolute -bottom-10 right-[min(5vw,4.5rem)] hidden w-[38%] md:block lg:w-[34%]"
-      />
-
-      <Reveal className="shell relative py-24 md:py-36">
+    <section id="contacto" aria-labelledby="cierre-title" className="on-dark bg-carbon-black text-warm-paper">
+      <Reveal className="shell pb-16 pt-24 md:pb-20 md:pt-36">
         <div data-rule className="h-[6px] w-full bg-warm-paper" aria-hidden="true" />
         <SectionNumber n={7} label={cierre.label} className="mt-5" />
 
-        <h2 id="cierre-title" className="mt-10 max-w-[13ch] type-h2 md:mt-14">
-          {cierre.title} <span className="text-signal-yellow">{cierre.highlight}</span>
+        <h2 id="cierre-title" className="fit-box mt-10 md:mt-14">
+          <span className="block max-w-[18ch] type-h2">{cierre.title}</span>
+          <span
+            className="fit mt-2 type-poster text-signal-yellow md:mt-4"
+            style={{ "--k": HIGHLIGHT_K } as CSSProperties}
+          >
+            {cierre.highlight}
+          </span>
         </h2>
 
-        <p className="mt-8 max-w-xl type-lead">
-          {cierre.lead}
-        </p>
-
-        <div className="mt-10">
-          <Button href={WHATSAPP_URL} external variant="inverse" size="lg" arrow>
-            {cierre.cta}
-          </Button>
+        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-2 md:items-end">
+          <p className="max-w-xl type-lead">{cierre.lead}</p>
+          <div className="md:justify-self-end">
+            <Button href={WHATSAPP_URL} external variant="inverse" size="lg" arrow>
+              {cierre.cta}
+            </Button>
+          </div>
         </div>
       </Reveal>
-
-      {/* W recortada en móvil y tableta */}
-      <div aria-hidden="true" className="relative h-44 overflow-hidden md:hidden">
-        <LogoMark color="yellow" className="absolute -bottom-[18%] right-5 w-[52%]" />
-      </div>
     </section>
   );
 }

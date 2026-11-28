@@ -49,7 +49,7 @@ export function Button({
       {arrow && (
         <span
           aria-hidden="true"
-          className="font-mono transition-transform duration-200 group-hover:translate-x-1"
+          className="font-mono transition-[translate,color] duration-200 group-hover:translate-x-1 group-hover:text-signal-orange"
         >
           →
         </span>

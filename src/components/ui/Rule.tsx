@@ -9,6 +9,7 @@ const TONE = {
   paper: "bg-warm-paper",
   yellow: "bg-signal-yellow",
   grey: "bg-industrial-grey",
+  graphite: "bg-graphite",
   orange: "bg-signal-orange",
 } as const;
 

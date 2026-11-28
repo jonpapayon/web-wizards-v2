@@ -5,23 +5,26 @@ type Props = {
   total?: number;
   /** Nombre de la sección: muestra "01 / SISTEMA". */
   label?: string;
-  /** Punto naranja: el acento de la vista. Úsalo una vez por pantalla. */
+  /** Barra naranja: el acento de la vista. Sin él la barra toma el color del texto. */
   accent?: boolean;
   className?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Numeración tipo revista: "01 / SISTEMA", "02 / 07". */
+/** Numeración tipo revista con barra de 32×6: "▬ 01 / SISTEMA", "▬ 02 / 07". */
 export function SectionNumber({ n, total, label, accent = false, className }: Props) {
   return (
-    <p className={`type-label inline-flex items-center gap-2 ${className ?? ""}`}>
-      {accent && (
-        <span aria-hidden="true" className="size-2 shrink-0 bg-signal-orange" />
-      )}
-      <span>{pad(n)}</span>
-      {total !== undefined && <span>/ {pad(total)}</span>}
-      {label && <span>/ {label}</span>}
+    <p className={`type-label inline-flex items-center gap-3 ${className ?? ""}`}>
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-8 shrink-0 ${accent ? "bg-signal-orange" : "bg-current"}`}
+      />
+      <span>
+        {pad(n)}
+        {total !== undefined && ` / ${pad(total)}`}
+        {label && ` / ${label}`}
+      </span>
     </p>
   );
 }

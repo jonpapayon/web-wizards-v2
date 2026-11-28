@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Módulos del kit de momentos (taste-skill), copiados tal cual
+    "public/assets/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

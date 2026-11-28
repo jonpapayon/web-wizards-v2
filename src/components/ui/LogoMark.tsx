@@ -17,6 +17,7 @@ const FILL = {
   carbon: "fill-carbon-black",
   yellow: "fill-signal-yellow",
   paper: "fill-warm-paper",
+  graphite: "fill-graphite",
   current: "fill-current",
 } as const;
 

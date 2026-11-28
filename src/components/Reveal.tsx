@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 
-type Props = {
+type Props = Omit<HTMLAttributes<HTMLElement>, "children"> & {
   children: ReactNode;
   as?: ElementType;
   className?: string;
@@ -10,6 +10,8 @@ type Props = {
   /** Anima al cargar en vez de al entrar en pantalla (hero). */
   immediate?: boolean;
   "aria-labelledby"?: string;
+  /** Atributos de datos (p. ej. data-moment para los momentos del kit). */
+  [key: `data-${string}`]: string | undefined;
 };
 
 /**
@@ -17,7 +19,7 @@ type Props = {
  *  [data-rule]    regla que se dibuja de izquierda a derecha
  *  [data-rule-y]  regla vertical que se dibuja de arriba abajo
  *  [data-enter]   bloque que entra (opacidad + 16px); data-delay en ms
- *  [data-count]   contador de hora "HH:MM" que corre desde 00:00
+ *  [data-count]   hora "HH:MM": la hora queda fija y solo corren los minutos desde :00
  * Con prefers-reduced-motion no se anima nada y todo queda en su estado final.
  */
 export function Reveal({
@@ -27,6 +29,7 @@ export function Reveal({
   id,
   immediate = false,
   "aria-labelledby": labelledBy,
+  ...rest
 }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -53,7 +56,10 @@ export function Reveal({
       if (rules.length) utils.set(rules, { scaleX: 0, transformOrigin: "0% 50%" });
       if (rulesY.length) utils.set(rulesY, { scaleY: 0, transformOrigin: "50% 0%" });
       if (enters.length) utils.set(enters, { opacity: 0, translateY: 16 });
-      counts.forEach((el) => (el.textContent = "00:00"));
+      counts.forEach((el) => {
+        const [hh] = (el.dataset.count ?? "00:00").split(":");
+        el.textContent = `${hh}:00`;
+      });
 
       const play = () => {
         if (rules.length)
@@ -79,17 +85,18 @@ export function Reveal({
           );
         counts.forEach((el, i) => {
           const target = el.dataset.count ?? "00:00";
-          const [h, m] = target.split(":").map(Number);
+          const [hh, mm] = target.split(":");
+          const m = Number(mm);
+          if (!m) return; // "10:00": nada que contar
           const state = { v: 0 };
           running.push(
             animate(state, {
-              v: h * 60 + m,
-              duration: 1400,
+              v: m,
+              duration: 1100,
               delay: i * 120,
               ease: "outQuart",
               onUpdate: () => {
-                const t = Math.round(state.v);
-                el.textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+                el.textContent = `${hh}:${String(Math.round(state.v)).padStart(2, "0")}`;
               },
               onComplete: () => {
                 el.textContent = target;
@@ -136,7 +143,7 @@ export function Reveal({
   }, [immediate]);
 
   return (
-    <Tag ref={ref} id={id} className={className} aria-labelledby={labelledBy}>
+    <Tag ref={ref} id={id} className={className} aria-labelledby={labelledBy} {...rest}>
       {children}
     </Tag>
   );
